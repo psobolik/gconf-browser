@@ -1,0 +1,19 @@
+[package]
+name = "dconf_browser"
+version = "0.1.0"
+edition = "2024"
+authors = ["Paul Sobolik <psobolik@zoho.com>"]
+description = "Browse the dconf database"
+license = "MIT"
+
+[dependencies]
+cursive = "0.21.1"
+log = "0.4.29"
+tokio = { version = "1.49.0", features = ["macros", "rt-multi-thread"] }
+
+[profile.release]
+opt-level = 'z'     # Optimize for size
+lto = true          # Enable link-time optimization
+codegen-units = 1   # Reduce number of codegen units to increase optimizations
+panic = 'abort'     # Abort on panic
+strip = true
